@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Crèche Survey Dashboard – Warangal Police Commissionerate</title>
+<style>
+  :root { color-scheme: light; --navy:#1F3A68; --coral:#E07A5F; --sun:#F2B632; --teal:#2E9C8A; --pink:#D9577E; --sky:#3D8BD4; --violet:#7A5BC7;
+    --bg:#F3F5FA; --card:#fff; --ink:#18202E; --muted:#5B6475; --line:#DFE4EE; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Segoe UI", Roboto, Arial, sans-serif; }
+  .hide { display: none !important; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(16px, 3vw) 40px; }
+  .hero { position: relative; min-height: 230px; color: #fff; display: flex; align-items: flex-end;
+    background: var(--navy) center 35% / cover no-repeat; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,34,64,.15) 0%, rgba(20,34,64,.85) 100%); }
+  .hero .wrap { position: relative; width: 100%; padding-top: 28px; padding-bottom: 22px; }
+  .hero small { display: block; font-size: 14px; opacity: .9; }
+  .hero h1 { margin: 4px 0 0; font-size: clamp(26px, 4.4vw, 42px); line-height: 1.1; }
+  .stripe { height: 6px; background: linear-gradient(90deg, var(--coral), var(--sun), var(--teal), var(--sky), var(--pink)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  /* PIN screen */
+  .lock { max-width: 440px; margin: 28px auto; text-align: center; }
+  .lock img { width: 100%; border-radius: 12px; display: block; margin-bottom: 14px; }
+  .lock h2 { margin: 0 0 6px; color: var(--navy); }
+  .lock p { color: var(--muted); margin: 0 0 14px; }
+  .lock input { width: 100%; font-size: 24px; letter-spacing: .3em; text-align: center; padding: 12px; border: 2px solid var(--line); border-radius: 10px; }
+  .lock input:focus { outline: none; border-color: var(--sky); }
+  .btn { display: inline-block; border: 0; border-radius: 10px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; background: var(--navy); color: #fff; }
+  .lock .btn { width: 100%; margin-top: 12px; font-size: 17px; }
+  .err { color: #B3261E; font-size: 14px; margin-top: 10px; min-height: 20px; }
+  /* top summary */
+  .intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; margin: 22px 0 18px; align-items: stretch; }
+  .intro .lead { font-size: 18px; margin: 0 0 10px; }
+  .intro .lead b { color: var(--navy); }
+  .intro .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .intro img { width: 100%; height: 100%; max-height: 220px; object-fit: cover; border-radius: 14px; display: block; }
+  .ghost { background: #fff; color: var(--navy); border: 1px solid var(--line); padding: 7px 12px; font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { border-radius: 14px; padding: 16px; color: #fff; position: relative; overflow: hidden; }
+  .kpi::after { content: ""; position: absolute; right: -20px; top: -20px; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.15); }
+  .kpi .l { font-size: 13px; opacity: .95; }
+  .kpi .n { font-size: 36px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .kpi .s { font-size: 12px; opacity: .9; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-bottom: 18px; }
+  .card h2 { font-size: 16px; margin: 0 0 2px; color: var(--navy); }
+  .card .note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .donut { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .donut svg { width: 150px; height: 150px; }
+  .legend { display: grid; gap: 8px; font-size: 14px; }
+  .legend div { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; }
+  .legend b { font-variant-numeric: tabular-nums; }
+  .bars { display: grid; gap: 10px; }
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; font-size: 14px; }
+  .bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar b { font-variant-numeric: tabular-nums; }
+  .track { grid-column: 1 / -1; height: 10px; background: #EDF0F6; border-radius: 6px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 6px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  /* table */
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .tools input, .tools select { font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .tools input { flex: 1 1 240px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .tablewrap { overflow: auto; max-height: 640px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th { position: sticky; top: 0; z-index: 1; background: var(--navy); color: #fff; text-align: left; padding: 9px 10px; white-space: nowrap; cursor: pointer; user-select: none; font-weight: 600; }
+  th.asc::after { content: " ▲"; font-size: 10px; } th.desc::after { content: " ▼"; font-size: 10px; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: middle; }
+  tbody tr { cursor: pointer; } tbody tr:nth-child(even) { background: #F8FAFD; } tbody tr:hover { background: #EEF4FF; }
+  tbody tr.sel { background: #FFF4DD; box-shadow: inset 4px 0 0 var(--sun); }
+  .thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: #E9EDF5; display: block; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .tag.yes { background: #DDF3EE; color: #1C6E60; } .tag.maybe { background: #FDF1D2; color: #8A6300; } .tag.no { background: #FBE3DD; color: #A2412A; }
+  .detail { position: sticky; top: 10px; }
+  .detail .photo { width: 100%; max-height: 320px; object-fit: contain; border-radius: 12px; background: #EEF1F7; display: block; margin-bottom: 12px; }
+  .detail dl { display: grid; grid-template-columns: minmax(110px, 42%) minmax(0, 1fr); gap: 6px 10px; margin: 0; font-size: 14px; }
+  .detail dt { color: var(--muted); } .detail dd { margin: 0; overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+  @media (max-width: 860px) { .intro, .split { grid-template-columns: minmax(0, 1fr); } .intro img { max-height: 180px; } .detail { position: static; } }
+  @media (max-width: 420px) { .donut { grid-template-columns: 110px minmax(0, 1fr); } .donut svg { width: 110px; height: 110px; } }
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="wrap">
+    <small>Warangal Police Commissionerate</small>
+    <h1>Crèche Survey Dashboard</h1>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<main class="wrap">
+  <section class="card lock" id="lock">
+    <img id="lockImg" alt="Crèche playroom">
+    <h2>Enter PIN</h2>
+    <p>This dashboard has staff and children's details. Enter the PIN to open it.</p>
+    <form id="pinForm" autocomplete="off">
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN">
+      <button class="btn" type="submit" id="pinBtn">Open dashboard</button>
+    </form>
+    <div class="err" id="pinErr"></div>
+  </section>
+
+  <div id="app" class="hide">
+    <section class="intro">
+      <div class="card">
+        <p class="lead" id="lead"></p>
+        <div class="meta"><span id="updated"></span><button class="btn ghost" type="button" id="reload">Refresh</button><button class="btn ghost" type="button" id="logout">Lock</button></div>
+      </div>
+      <img id="crecheImg" alt="Crèche playroom">
+    </section>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid">
+      <div class="card"><h2>Wish to enroll</h2><p class="note">All responses.</p><div class="donut" id="dWish"></div></div>
+      <div class="card"><h2>Age group needed</h2><p class="note">Staff who said Yes or Maybe.</p><div class="donut" id="dAge"></div></div>
+      <div class="card"><h2>Top stations</h2><p class="note">Up to 12 stations or offices with the most responses.</p><div class="bars" id="bStation"></div></div>
+      <div class="card"><h2>Timings needed</h2><p class="note">Staff who said Yes or Maybe.</p><div class="bars" id="bTimings"></div></div>
+      <div class="card"><h2>Distance from home to HQ</h2><p class="note">Staff who said Yes or Maybe.</p><div class="bars" id="bDistance"></div></div>
+      <div class="card"><h2>When they will join</h2><p class="note">Staff who said Yes or Maybe.</p><div class="bars" id="bJoin"></div></div>
+      <div class="card"><h2>Responses by day</h2><p class="note">Date each response was submitted.</p><div class="bars" id="bDay"></div></div>
+      <div class="card"><h2>Filling for</h2><p class="note">All responses.</p><div class="bars" id="bWhose"></div></div>
+    </section>
+
+    <section class="card">
+      <h2>All responses</h2>
+      <p class="note" id="count"></p>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search name, Employee ID, mobile, station or rank" aria-label="Search">
+        <select id="fWish" aria-label="Wish to enroll"><option value="">All answers</option><option value="Yes">Yes</option><option value="Maybe">Maybe</option><option value="No">No</option></select>
+        <select id="fAge" aria-label="Age group"><option value="">All age groups</option><option value="1 – 6">1 – 6 years</option><option value="Above 6">Above 6 years</option><option value="Both">Both</option></select>
+      </div>
+      <div class="split">
+        <div class="tablewrap"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+        <aside class="card detail" id="detail"><h2>Full answers</h2><p class="muted" id="hint">Click a row to see every answer and the family photo.</p><img class="photo hide" id="bigPhoto" alt="Family photo"><dl id="dl"></dl></aside>
+      </div>
+    </section>
+  </div>
+  <footer>Warangal Police Commissionerate · Crèche facility survey · Data from the response sheet</footer>
+</main>
+
+<script>
+{
+const API = 'https://script.google.com/macros/s/AKfycbzn2AU54EajnZYiIu2xM6yUYLoKSqtpgCr4N7kLTaVQnu0Oei2XWUAfYdU2BtJC5STQ3w/exec';
+const BUILDING = 'https://lh3.googleusercontent.com/d/1YefDJkAT8dYJs3jpAyzpmMXVhoan0Mao=w1600';
+const CRECHE = 'https://lh3.googleusercontent.com/d/17Cz8OdMPi0xbmisFustVEcRVv_lsky5Q=w1000';
+const $ = (id) => document.getElementById(id);
+const state = { pin: '', rows: [], columns: [], sort: 'Row', dir: -1, sel: null };
+const photoCache = {}, photoWait = {};
+
+$('hero').style.backgroundImage = 'url("' + BUILDING + '")';
+$('lockImg').src = CRECHE; $('crecheImg').src = CRECHE;
+
+function get(params) {
+  const qs = Object.keys(params).map((k) => k + '=' + encodeURIComponent(params[k])).join('&');
+  return fetch(API + '?' + qs, { credentials: 'omit', redirect: 'follow' }).then((r) => { if (!r.ok) throw new Error('net'); return r.json(); });
+}
+const PIN_MSG = { bad: 'Wrong PIN. Try again.', locked: 'Too many wrong tries. Wait 15 minutes and try again.', nopin: 'No PIN has been set in the Sheet yet.' };
+
+function load(pin, quiet) {
+  if (!quiet) { $('pinBtn').disabled = true; $('pinBtn').textContent = 'Opening…'; }
+  return get({ api: 'responses', pin: pin }).then((d) => {
+    if (!d || !d.ok) {
+      try { sessionStorage.removeItem('crPin'); } catch (e) {}
+      showLock(PIN_MSG[d && d.code] || 'Could not open. Try again.');
+      return;
+    }
+    state.pin = pin; state.rows = d.rows || []; state.columns = d.columns || [];
+    try { sessionStorage.setItem('crPin', pin); } catch (e) {}
+    $('lock').classList.add('hide'); $('app').classList.remove('hide');
+    $('updated').textContent = 'Updated ' + new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    renderAll();
+  }).catch(() => showLock('Could not reach the server. Check your internet and try again.'))
+    .finally(() => { $('pinBtn').disabled = false; $('pinBtn').textContent = 'Open dashboard'; });
+}
+function showLock(msg) { $('app').classList.add('hide'); $('lock').classList.remove('hide'); $('pinErr').textContent = msg || ''; }
+
+$('pinForm').addEventListener('submit', (e) => { e.preventDefault(); const p = $('pin').value.trim(); if (!p) { $('pinErr').textContent = 'Enter the PIN.'; return; } $('pinErr').textContent = ''; load(p); });
+$('reload').addEventListener('click', () => { $('reload').textContent = 'Refreshing…'; load(state.pin, true).finally(() => { $('reload').textContent = 'Refresh'; }); });
+$('logout').addEventListener('click', () => { try { sessionStorage.removeItem('crPin'); } catch (e) {} state.pin = ''; state.rows = []; $('pin').value = ''; showLock(''); });
+
+/* ---------- numbers ---------- */
+const wish = (r) => r['Wish to enroll?'] || '';
+const isIn = (r) => wish(r) === 'Yes' || wish(r).startsWith('Maybe');
+function countBy(rows, key, empty, order) {
+  const m = new Map();
+  rows.forEach((r) => { const k = r[key] || empty; m.set(k, (m.get(k) || 0) + 1); });
+  let out = [...m].map(([value, n]) => ({ value, n }));
+  if (order) out.sort((a, b) => ((order.indexOf(a.value) + 1) || 99) - ((order.indexOf(b.value) + 1) || 99));
+  else out.sort((a, b) => b.n - a.n || a.value.localeCompare(b.value));
+  return out;
+}
+const fmt = (n) => Number(n).toLocaleString('en-IN');
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function renderAll() {
+  const R = state.rows, inR = R.filter(isIn);
+  const yes = R.filter((r) => wish(r) === 'Yes').length, maybe = R.filter((r) => wish(r).startsWith('Maybe')).length, no = R.filter((r) => wish(r) === 'No').length;
+  const kids = inR.reduce((s, r) => s + (Number(r['No. to enroll']) || 0), 0);
+  const grp = (p) => inR.filter((r) => String(r['Age group needed'] || '').startsWith(p)).length;
+  const need6 = R.filter((r) => r['Needs facility for 6-month child'] === 'Yes').length;
+  $('lead').innerHTML = '<b>' + fmt(R.length) + '</b> staff have responded. <b>' + fmt(yes) + '</b> want to enroll and <b>' + fmt(maybe) + '</b> may, for <b>' + fmt(kids) + '</b> children in all.';
+  const K = [
+    ['Total responses', R.length, 'All staff who filled the form', 'var(--navy)'],
+    ['Wish to enroll: Yes', yes, 'Maybe ' + fmt(maybe) + ' · No ' + fmt(no), 'var(--teal)'],
+    ['Children to enroll', kids, 'From Yes and Maybe answers', 'var(--pink)'],
+    ['Day crèche (1 – 6)', grp('1 – 6'), 'Plus ' + fmt(grp('Both')) + ' who need both', 'var(--sky)'],
+    ['Evening care (above 6)', grp('Above 6'), 'Plus ' + fmt(grp('Both')) + ' who need both', 'var(--violet)'],
+    ['Need for 6-month child', need6, 'Said Yes', 'var(--coral)']
+  ];
+  $('kpis').innerHTML = K.map((k) => '<div class="kpi" style="background:' + k[3] + '"><div class="l">' + esc(k[0]) + '</div><div class="n">' + fmt(k[1]) + '</div><div class="s">' + esc(k[2]) + '</div></div>').join('');
+
+  donut($('dWish'), [{ value: 'Yes', n: yes, c: '#2E9C8A' }, { value: 'Maybe', n: maybe, c: '#F2B632' }, { value: 'No', n: no, c: '#E07A5F' }]);
+  donut($('dAge'), [
+    { value: '1 – 6 years (day crèche)', n: grp('1 – 6'), c: '#3D8BD4' },
+    { value: 'Above 6 years (evening care)', n: grp('Above 6'), c: '#7A5BC7' },
+    { value: 'Both', n: grp('Both'), c: '#D9577E' },
+    { value: 'Not asked (early response)', n: inR.filter((r) => !r['Age group needed']).length, c: '#B8C0CF' }
+  ].filter((x) => x.n));
+  bars($('bStation'), countBy(R, 'Station / Office', 'Not given').slice(0, 12), '#1F3A68');
+  bars($('bTimings'), countBy(inR, 'Timings needed', 'Not given'), '#2E9C8A');
+  bars($('bDistance'), countBy(inR, 'Distance to HQ', 'Not given', ['Below 1 km', '1–2 km', '2–3 km', '3–4 km', '4–5 km', 'Below 5 km', '5–10 km', '10–20 km', 'Above 10 km', 'Above 20 km']), '#E07A5F');
+  bars($('bJoin'), countBy(inR, 'When will join', 'Not given', ['January 2027 (from opening)', 'February – March 2027', 'April – June 2027', 'Later']), '#D9577E');
+  const day = (s) => { const p = String(s).split(' ')[0].split('/'); return p.length === 3 ? p[2] + p[1] + p[0] : s; };
+  bars($('bDay'), countBy(R.map((r) => ({ d: String(r.Timestamp || '').split(' ')[0] })), 'd', 'Unknown').sort((a, b) => day(a.value).localeCompare(day(b.value))), '#F2B632');
+  bars($('bWhose'), countBy(R, 'Filling for', 'Not asked (early response)'), '#3D8BD4');
+  renderTable();
+}
+
+function donut(el, parts) {
+  const total = parts.reduce((s, p) => s + p.n, 0);
+  if (!total) { el.innerHTML = '<p class="muted">No answers yet.</p>'; return; }
+  let a = -Math.PI / 2, paths = '';
+  parts.forEach((p) => {
+    const f = p.n / total, a2 = a + f * Math.PI * 2;
+    if (f >= 0.9999) paths += '<circle cx="75" cy="75" r="55" fill="none" stroke="' + p.c + '" stroke-width="26"/>';
+    else {
+      const x1 = 75 + 55 * Math.cos(a), y1 = 75 + 55 * Math.sin(a), x2 = 75 + 55 * Math.cos(a2), y2 = 75 + 55 * Math.sin(a2);
+      paths += '<path d="M' + x1 + ' ' + y1 + ' A55 55 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + x2 + ' ' + y2 + '" fill="none" stroke="' + p.c + '" stroke-width="26"/>';
+    }
+    a = a2;
+  });
+  el.innerHTML = '<svg viewBox="0 0 150 150" role="img" aria-label="' + esc(parts.map((p) => p.value + ' ' + p.n).join(', ')) + '">' + paths +
+    '<text x="75" y="72" text-anchor="middle" font-size="26" font-weight="700" fill="#18202E">' + fmt(total) + '</text><text x="75" y="92" text-anchor="middle" font-size="11" fill="#5B6475">total</text></svg>' +
+    '<div class="legend">' + parts.map((p) => '<div><i style="background:' + p.c + '"></i><span>' + esc(p.value) + '</span><b>' + fmt(p.n) + ' · ' + Math.round(p.n / total * 100) + '%</b></div>').join('') + '</div>';
+}
+
+function bars(el, rows, color) {
+  if (!rows.length) { el.innerHTML = '<p class="muted">No answers yet.</p>'; return; }
+  const max = Math.max(...rows.map((r) => r.n)) || 1;
+  el.innerHTML = rows.map((r) => '<div class="bar"><span title="' + esc(r.value) + '">' + esc(r.value) + '</span><b>' + fmt(r.n) + '</b><div class="track"><div class="fill" style="width:' + (r.n / max * 100) + '%;background:' + color + '"></div></div></div>').join('');
+}
+
+/* ---------- table ---------- */
+const COLS = [['Photo', 'Family photo'], ['#', 'Row'], ['Submitted', 'Row'], ['Name', 'Name (records)'], ['Rank', 'Rank'], ['Station', 'Station / Office'], ['Mobile', 'Mobile'],
+  ['Wish to enroll', 'Wish to enroll?'], ['Age group', 'Age group needed'], ['To enroll', 'No. to enroll'], ['Timings', 'Timings needed'], ['Distance', 'Distance to HQ'], ['Joining', 'When will join']];
+$('thead').innerHTML = COLS.map((c, i) => '<th data-i="' + i + '">' + esc(c[0]) + '</th>').join('');
+$('thead').addEventListener('click', (e) => {
+  const th = e.target.closest('th'); if (!th) return;
+  const key = COLS[+th.dataset.i][1]; if (key === 'Family photo') return;
+  if (state.sort === key) state.dir = -state.dir; else { state.sort = key; state.dir = key === 'Row' ? -1 : 1; }
+  renderTable();
+});
+['q', 'fWish', 'fAge'].forEach((id) => $(id).addEventListener(id === 'q' ? 'input' : 'change', renderTable));
+
+const photoId = (u) => { const m = String(u || '').match(/\/d\/([-\w]{20,})/); return m ? m[1] : ''; };
+function filtered() {
+  const q = $('q').value.trim().toLowerCase(), w = $('fWish').value, g = $('fAge').value;
+  return state.rows.filter((r) => {
+    if (w && !wish(r).startsWith(w)) return false;
+    if (g && !String(r['Age group needed'] || '').startsWith(g)) return false;
+    if (q && !['Name (records)', 'Name typed in form', 'PAO Code', 'Mobile', 'Station / Office', 'Rank', 'G.No'].map((k) => r[k] || '').join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => {
+    const x = a[state.sort], y = b[state.sort];
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+    const nx = Number(x), ny = Number(y);
+    return (!isNaN(nx) && !isNaN(ny) ? nx - ny : String(x).localeCompare(String(y))) * state.dir;
+  });
+}
+function renderTable() {
+  const rows = filtered();
+  [...$('thead').children].forEach((th, i) => {
+    const k = COLS[i][1], on = k === state.sort && COLS[i][0] !== '#';
+    th.className = on ? (state.dir === 1 ? 'asc' : 'desc') : '';
+  });
+  $('count').textContent = rows.length === state.rows.length ? 'Showing all ' + rows.length + ' responses. Click a heading to sort, a row for details.' : 'Showing ' + rows.length + ' of ' + state.rows.length + ' responses.';
+  if (!rows.length) { $('tbody').innerHTML = '<tr><td colspan="' + COLS.length + '" class="muted">No responses match.</td></tr>'; return; }
+  $('tbody').innerHTML = rows.map((r) => {
+    const w = wish(r), cls = w === 'Yes' ? 'yes' : w.startsWith('Maybe') ? 'maybe' : w === 'No' ? 'no' : '';
+    const pid = photoId(r['Family photo']);
+    return '<tr data-row="' + esc(r.Row) + '"' + (state.sel === r.Row ? ' class="sel"' : '') + '>' +
+      '<td>' + (pid ? '<img class="thumb" data-pid="' + esc(pid) + '" alt="">' : '<span class="thumb"></span>') + '</td>' +
+      '<td>' + esc(r.Row) + '</td><td>' + esc(r.Timestamp) + '</td><td><b>' + esc(r['Name (records)'] || r['Name typed in form']) + '</b></td><td>' + esc(r.Rank) + '</td>' +
+      '<td>' + esc(r['Station / Office']) + '</td><td>' + esc(r.Mobile) + '</td><td>' + (w ? '<span class="tag ' + cls + '">' + esc(w.split(',')[0]) + '</span>' : '') + '</td>' +
+      '<td>' + esc(r['Age group needed']) + '</td><td>' + esc(r['No. to enroll']) + '</td><td>' + esc(r['Timings needed']) + '</td><td>' + esc(r['Distance to HQ']) + '</td><td>' + esc(r['When will join']) + '</td></tr>';
+  }).join('');
+  watchThumbs();
+}
+
+/* photos: fetched only after the PIN, a few at a time, as rows come into view */
+let queue = [], active = 0;
+function photo(pid, size) {
+  const key = pid + (size || '');
+  if (photoCache[key]) return Promise.resolve(photoCache[key]);
+  if (!photoWait[key]) photoWait[key] = get({ api: 'photo', pin: state.pin, id: pid, size: size || '' }).then((d) => (d && d.ok ? (photoCache[key] = d.data) : '')).catch(() => '');
+  return photoWait[key];
+}
+function pump() {
+  while (active < 3 && queue.length) {
+    const img = queue.shift(); active++;
+    photo(img.dataset.pid).then((src) => { if (src) img.src = src; }).finally(() => { active--; pump(); });
+  }
+}
+let io = null;
+function watchThumbs() {
+  const imgs = document.querySelectorAll('img.thumb[data-pid]');
+  imgs.forEach((img) => { if (photoCache[img.dataset.pid]) img.src = photoCache[img.dataset.pid]; });
+  if (!('IntersectionObserver' in window)) { queue = [...imgs]; pump(); return; }
+  if (io) io.disconnect();
+  io = new IntersectionObserver((ents) => { ents.forEach((en) => { if (en.isIntersecting && !en.target.src) { queue.push(en.target); io.unobserve(en.target); } }); pump(); }, { root: null, rootMargin: '200px' });
+  imgs.forEach((img) => { if (!img.src) io.observe(img); });
+}
+
+$('tbody').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr[data-row]'); if (!tr) return;
+  state.sel = tr.dataset.row;
+  [...$('tbody').children].forEach((x) => x.classList.toggle('sel', x === tr));
+  showDetail(state.rows.find((r) => r.Row === state.sel));
+  if (window.innerWidth < 860) $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+function showDetail(r) {
+  if (!r) return;
+  $('hint').classList.add('hide');
+  const big = $('bigPhoto'), pid = photoId(r['Family photo']);
+  big.classList.add('hide'); big.removeAttribute('src');
+  if (pid) photo(pid, 'full').then((src) => { if (src && state.sel === r.Row) { big.src = src; big.classList.remove('hide'); } });
+  const cols = (state.columns.length ? state.columns : Object.keys(r)).filter((c) => r[c] != null && c !== 'Family photo');
+  $('dl').innerHTML = cols.map((c) => '<dt>' + esc(c === 'Row' ? 'Sheet row' : c) + '</dt><dd>' + esc(r[c]) + '</dd>').join('');
+}
+
+let saved = '';
+try { saved = sessionStorage.getItem('crPin') || ''; } catch (e) {}
+if (saved) load(saved, true); else $('pin').focus();
+}
+</script>
+</body>
+</html>
