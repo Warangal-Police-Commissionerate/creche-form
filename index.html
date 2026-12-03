@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crèche Facility – Staff Survey</title>
+<style>
+  :root { --blue:#1F3A68; --line:#d6dbe4; --bg:#f3f5f9; --ok:#1e7b3a; --err:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); font-family:Arial, Helvetica, sans-serif; color:#1b1f27; font-size:15px; }
+  .wrap { max-width:680px; margin:0 auto; padding:16px; }
+  .hero { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:14px; }
+  .banner { display:block; width:100%; max-height:220px; object-fit:cover; }
+  .hero-body { padding:16px; border-top:4px solid var(--blue); }
+  .hero h1 { margin:0; font-size:22px; font-weight:700; text-align:center; color:var(--blue); }
+  .sub { font-size:13px; color:#5b6472; margin:4px 0 12px; text-align:center; }
+  .cp { display:flex; align-items:center; gap:12px; padding:10px; background:var(--bg); border-radius:8px; margin-bottom:12px; }
+  .cp img { width:64px; height:64px; border-radius:50%; object-fit:cover; object-position:top; flex-shrink:0; }
+  .cp-note { font-size:12px; color:#5b6472; }
+  .cp-name { font-weight:bold; font-size:14px; }
+  .creche img, .creche svg { display:block; width:100%; border-radius:8px; max-height:200px; object-fit:cover; }
+  .intro { margin:12px 0 0; font-size:13px; line-height:1.55; color:#3a4150; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+  .card h2 { margin:0 0 12px; font-size:15px; color:var(--blue); }
+  .q { margin-bottom:16px; }
+  .q:last-child { margin-bottom:0; }
+  .lbl { display:block; font-weight:bold; margin-bottom:6px; }
+  .req { color:var(--err); }
+  .hint { font-size:12px; color:#5b6472; margin:-2px 0 6px; }
+  input[type=text], input[type=tel], input[type=date], input[type=number], textarea {
+    width:100%; padding:10px; border:1px solid var(--line); border-radius:6px; font-size:15px; font-family:inherit; }
+  textarea { min-height:70px; }
+  select { width:100%; padding:10px; border:1px solid var(--line); border-radius:6px; font-size:15px; font-family:inherit; background:#fff; }
+  .q.bad select { border-color:var(--err); }
+  .opts label { display:flex; align-items:center; gap:8px; padding:7px 0; cursor:pointer; }
+  .opts input { width:18px; height:18px; margin:0; flex-shrink:0; }
+  .emp { margin-top:10px; padding:10px 12px; border-radius:6px; font-size:14px; display:none; }
+  .emp.found { display:block; background:#e8f5ec; border:1px solid #b9dfc4; }
+  .emp.miss { display:block; background:#fdecea; border:1px solid #f3c2bd; color:var(--err); }
+  .emp table { border-collapse:collapse; }
+  .emp td { padding:2px 10px 2px 0; }
+  .emp td:first-child { color:#5b6472; }
+  .hide { display:none !important; }
+  .err { color:var(--err); font-size:13px; margin-top:4px; display:none; }
+  .q.bad .err { display:block; }
+  .q.bad input[type=text], .q.bad input[type=tel], .q.bad input[type=date] { border-color:var(--err); }
+  button { width:100%; padding:14px; background:var(--blue); color:#fff; border:0; border-radius:8px;
+    font-size:16px; font-weight:bold; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  .msg { text-align:center; padding:30px 16px; }
+  .langbtns { display:flex; gap:12px; margin-top:16px; }
+  .langbtns button { flex:1; font-size:18px; }
+  .langbtns button.alt { background:#fff; color:var(--blue); border:2px solid var(--blue); }
+  #langBar { text-align:right; margin:-4px 0 10px; }
+  #langSwitch { width:auto; padding:8px 14px; font-size:14px; background:#fff; color:var(--blue); border:1px solid var(--line); }
+  input[type=file] { width:100%; padding:10px; border:1px dashed var(--line); border-radius:6px; background:var(--bg); font-size:14px; }
+  .photo-prev { display:block; max-width:100%; max-height:240px; margin-top:8px; border-radius:6px; }
+  .msg h2 { color:var(--ok); font-size:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img id="banner" class="banner hide" alt="Warangal Police Commissionerate">
+    <div class="hero-body">
+      <h1 id="title"></h1>
+      <div class="sub" id="subtitle"></div>
+      <div class="cp hide" id="cpBox">
+        <img id="cpImg" alt="Commissioner of Police">
+        <div><div class="cp-note" id="cpNote">As per the orders of</div><div class="cp-name" id="cpName"></div></div>
+      </div>
+      <div class="creche" id="crecheBox">
+        <svg viewBox="0 0 640 220" role="img" aria-label="Illustration of a crèche with children playing">
+          <rect width="640" height="220" fill="#EAF3FB"/>
+          <circle cx="560" cy="48" r="26" fill="#F6C451"/>
+          <rect x="0" y="178" width="640" height="42" fill="#BFE0B4"/>
+          <path d="M170 92 L270 34 L370 92 Z" fill="#E07A5F"/>
+          <rect x="186" y="92" width="168" height="90" fill="#FFF7E8"/>
+          <rect x="252" y="128" width="36" height="54" rx="4" fill="#3D6FA8"/>
+          <rect x="204" y="110" width="32" height="28" rx="3" fill="#9CC9F0"/>
+          <rect x="304" y="110" width="32" height="28" rx="3" fill="#9CC9F0"/>
+          <circle cx="440" cy="128" r="11" fill="#8C5A3C"/>
+          <path d="M428 140 h24 l4 30 h-32 z" fill="#E86A92"/>
+          <rect x="430" y="170" width="6" height="12" fill="#8C5A3C"/><rect x="444" y="170" width="6" height="12" fill="#8C5A3C"/>
+          <circle cx="488" cy="136" r="10" fill="#6B4430"/>
+          <path d="M477 147 h22 l3 26 h-28 z" fill="#3FA796"/>
+          <rect x="479" y="173" width="6" height="9" fill="#6B4430"/><rect x="491" y="173" width="6" height="9" fill="#6B4430"/>
+          <rect x="80" y="158" width="22" height="22" fill="#F6C451"/><rect x="104" y="158" width="22" height="22" fill="#E07A5F"/>
+          <rect x="92" y="136" width="22" height="22" fill="#3D6FA8"/>
+          <circle cx="540" cy="168" r="12" fill="#E86A92"/>
+        </svg>
+      </div>
+      <p class="intro" id="intro"></p>
+    </div>
+  </div>
+
+  <div id="loading" class="card msg"><p>Loading the form… / ఫారమ్ లోడ్ అవుతోంది…</p></div>
+  <div id="langCard" class="card msg hide">
+    <h2 style="color:var(--blue)">భాషను ఎంచుకోండి / Choose language</h2>
+    <div class="langbtns"><button type="button" data-lang="te">తెలుగు</button><button type="button" data-lang="en" class="alt">English</button></div>
+  </div>
+  <div id="langBar" class="hide"><button type="button" id="langSwitch"></button></div>
+  <form id="f" novalidate></form>
+  <div id="done" class="card msg hide"><h2 id="doneTitle">Thank you</h2><p id="doneTxt"></p></div>
+  <div id="closed" class="card msg hide"><h2 style="color:#b3261e" id="closedTitle">This form is closed.</h2><p id="closedTxt">Thank you.</p></div>
+</div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbzn2AU54EajnZYiIu2xM6yUYLoKSqtpgCr4N7kLTaVQnu0Oei2XWUAfYdU2BtJC5STQ3w/exec';
+var CFG = {}, Q = [];
+
+/* Talks to the Google Sheet without any Google sign-in (works on phones with several Google accounts). */
+function apiGet(params) {
+  var qs = Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+  return fetch(API + '?' + qs, { credentials: 'omit', redirect: 'follow' }).then(function (r) { if (!r.ok) throw r; return r.json(); });
+}
+function apiPost(body) {
+  return fetch(API, { method: 'POST', credentials: 'omit', redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) throw r; return r.json(); });
+}
+var google = { script: {} };
+Object.defineProperty(google.script, 'run', { get: function () {
+  var ok = function () {}, fail = function () {}, r = {
+    withSuccessHandler: function (f) { ok = f; return r; },
+    withFailureHandler: function (f) { fail = f; return r; },
+    lookupEmp: function (id) { apiGet({ api: 'lookup', id: id }).then(function (x) { ok(x); }, function (e) { fail(e); }); },
+    submitForm: function (d) { apiPost(d).then(function (x) { ok(x); }, function (e) { fail(e); }); }
+  };
+  return r;
+} });
+var emp = null, lastLook = '', lookupTimer = null, photoData = {}, photoBusy = {};
+
+/* ---- language ---- */
+var LANG = 'en';
+var TXT = {
+  en: { loading: 'Loading the form…', loadErr: 'Could not load the form. Check your internet and refresh this page.',
+    submit: 'Submit', submitting: 'Submitting…', select: 'Select…', one: 'Choose one.', some: 'Choose at least one.',
+    req: 'Required.', confirm: 'Confirm to submit.', empid: 'Enter a valid Employee ID found in records.',
+    mobile: 'Enter a 10-digit mobile number.', date: 'Enter a valid date.', number: 'Enter a number.',
+    photo: 'Choose a photo (JPG or PNG).', checking: 'Checking…', name: 'Name', gno: 'G.No', rank: 'Rank', station: 'Station',
+    notFound: 'Not found in records. Check the number, or choose "No" above and enter your details.',
+    cantCheck: 'Could not check now. Try again.', child: 'Child', thanks: 'Thank you',
+    updated: 'Your earlier response has been updated.', closed: 'This form is closed.', thanksShort: 'Thank you.',
+    subFail: 'Could not submit. Check your internet and try again.', switchTo: 'తెలుగులో చూడండి', orders: 'As per the orders of' },
+  te: { loading: 'ఫారమ్ లోడ్ అవుతోంది…', loadErr: 'ఫారమ్ లోడ్ కాలేదు. ఇంటర్నెట్ చూసి ఈ పేజీని మళ్ళీ తెరవండి.',
+    submit: 'సమర్పించండి', submitting: 'సమర్పిస్తోంది…', select: 'ఎంచుకోండి…', one: 'ఒకటి ఎంచుకోండి.', some: 'కనీసం ఒకటి ఎంచుకోండి.',
+    req: 'ఇది తప్పనిసరి.', confirm: 'సమర్పించడానికి ధృవీకరించండి.', empid: 'రికార్డుల్లో ఉన్న సరైన Employee ID నమోదు చేయండి.',
+    mobile: '10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.', date: 'సరైన తేదీ నమోదు చేయండి.', number: 'సంఖ్య నమోదు చేయండి.',
+    photo: 'ఫోటో ఎంచుకోండి (JPG లేదా PNG).', checking: 'పరిశీలిస్తోంది…', name: 'పేరు', gno: 'G.No', rank: 'ర్యాంక్', station: 'స్టేషన్',
+    notFound: 'రికార్డుల్లో కనబడలేదు. నంబర్ సరిచూడండి, లేదా పైన "కాదు" ఎంచుకుని మీ వివరాలు నమోదు చేయండి.',
+    cantCheck: 'ఇప్పుడు పరిశీలించలేకపోయాం. మళ్ళీ ప్రయత్నించండి.', child: 'బిడ్డ', thanks: 'ధన్యవాదాలు',
+    updated: 'మీ మునుపటి వివరాలు నవీకరించబడ్డాయి.', closed: 'ఈ ఫారమ్ మూసివేయబడింది.', thanksShort: 'ధన్యవాదాలు.',
+    subFail: 'సమర్పించలేకపోయాం. ఇంటర్నెట్ చూసి మళ్ళీ ప్రయత్నించండి.', switchTo: 'Switch to English', orders: 'ఆదేశాల మేరకు' }
+};
+var SERVER_TE = {
+  'This form is closed.': 'ఈ ఫారమ్ మూసివేయబడింది.',
+  'Employee ID not found. Check the number, or choose "No" and enter your details.': 'Employee ID కనబడలేదు. నంబర్ సరిచూడండి, లేదా "కాదు" ఎంచుకుని మీ వివరాలు నమోదు చేయండి.',
+  'Could not submit. Check your internet and try again.': 'సమర్పించలేకపోయాం. ఇంటర్నెట్ చూసి మళ్ళీ ప్రయత్నించండి.'
+};
+/* Telugu wording built into the page (used when the Sheet's Telugu columns are not sent by the script) */
+var TE_FALLBACK = {"q": {"payroll": {"Section": "మీ వివరాలు", "Question": "మీరు వరంగల్ పోలీస్ కమిషనరేట్ నుండి జీతం పొందుతున్నారా?", "Options": "అవును; కాదు (DIG కార్యాలయం / ఇతర యూనిట్)", "_en": "Yes; No (DIG Office / other unit)"}, "pao": {"Section": "మీ వివరాలు", "Question": "Employee ID (PAO కోడ్)", "Help text": "Employee ID నమోదు చేయగానే మీ పేరు, G.No, ర్యాంక్, స్టేషన్ కనిపిస్తాయి.", "_en": ""}, "mRank": {"Section": "మీ వివరాలు", "Question": "ర్యాంక్ / హోదా", "_en": ""}, "mOffice": {"Section": "మీ వివరాలు", "Question": "కార్యాలయం / యూనిట్", "Help text": "ఉదా: DIG కార్యాలయం", "_en": ""}, "mGno": {"Section": "మీ వివరాలు", "Question": "G.No / Employee ID (ఉంటే)", "_en": ""}, "name": {"Section": "మీ వివరాలు", "Question": "మీ పేరు", "_en": ""}, "gender": {"Section": "మీ వివరాలు", "Question": "లింగం", "Options": "స్త్రీ; పురుషుడు", "_en": "Female; Male"}, "mobile": {"Section": "మీ వివరాలు", "Question": "మొబైల్ నంబర్", "_en": ""}, "duty": {"Section": "మీ వివరాలు", "Question": "విధుల స్వభావం", "Options": "సాధారణ కార్యాలయ వేళలు; షిఫ్ట్ డ్యూటీ (మారుతూ ఉంటుంది); ఎక్కువగా రాత్రి డ్యూటీ; ఫీల్డ్ / బందోబస్తు డ్యూటీ; ఇతరం", "_en": "General office hours; Shift duty (rotating); Mostly night duty; Field / bandobast duty; Other"}, "whose": {"Section": "పిల్లలు / మనవళ్ళు", "Question": "మీరు ఈ వివరాలు మీ పిల్లల కోసం ఇస్తున్నారా, మనవళ్ళ కోసమా?", "Options": "నా పిల్లలు; నా మనవళ్ళు / మనవరాళ్ళు; ఎవరూ లేరు (పిల్లలు / మనవళ్ళు లేరు)", "_en": "My children; My grandchildren; None (no children or grandchildren)"}, "nChildren": {"Section": "పిల్లలు / మనవళ్ళు", "Question": "మీకు ఎంత మంది పిల్లలు ఉన్నారు?", "Options": "1; 2; 3; 4 లేదా అంతకంటే ఎక్కువ", "_en": "1; 2; 3; 4 or more"}, "cage": {"Section": "పిల్లలు / మనవళ్ళు", "Question": "{n}వ బిడ్డ వయస్సు", "Options": "1 సంవత్సరం లోపు; 1 సంవత్సరం; 2 సంవత్సరాలు; 3 సంవత్సరాలు; 4 సంవత్సరాలు; 5 సంవత్సరాలు; 6 సంవత్సరాలు; 7 సంవత్సరాలు; 8 సంవత్సరాలు; 9 సంవత్సరాలు; 10 సంవత్సరాలు; 11 సంవత్సరాలు; 12 సంవత్సరాలు; 13 సంవత్సరాలు; 14 సంవత్సరాలు; 15 సంవత్సరాలు; 16 సంవత్సరాలు; 17 సంవత్సరాలు; 18 సంవత్సరాలు; 19 సంవత్సరాలు; 20 సంవత్సరాలు; 21 సంవత్సరాలు; 22 సంవత్సరాలు; 23 సంవత్సరాలు; 24 సంవత్సరాలు; 25 సంవత్సరాలు; 25 సంవత్సరాల పైన", "_en": "Below 1 year; 1 year; 2 years; 3 years; 4 years; 5 years; 6 years; 7 years; 8 years; 9 years; 10 years; 11 years; 12 years; 13 years; 14 years; 15 years; 16 years; 17 years; 18 years; 19 years; 20 years; 21 years; 22 years; 23 years; 24 years; 25 years; Above 25 years"}, "nGrandAll": {"Section": "మనవళ్ళు / మనవరాళ్ళు", "Question": "మీకు ఎంత మంది మనవళ్ళు / మనవరాళ్ళు ఉన్నారు?", "Options": "1; 2; 3; 4 లేదా అంతకంటే ఎక్కువ", "_en": "1; 2; 3; 4 or more"}, "gage": {"Section": "మనవళ్ళు / మనవరాళ్ళు", "Question": "{n}వ మనవడు / మనవరాలు వయస్సు", "Options": "1 సంవత్సరం లోపు; 1 సంవత్సరం; 2 సంవత్సరాలు; 3 సంవత్సరాలు; 4 సంవత్సరాలు; 5 సంవత్సరాలు; 6 సంవత్సరాలు; 7 సంవత్సరాలు; 8 సంవత్సరాలు; 9 సంవత్సరాలు; 10 సంవత్సరాలు; 11 సంవత్సరాలు; 12 సంవత్సరాలు; 13 సంవత్సరాలు; 14 సంవత్సరాలు; 15 సంవత్సరాలు; 16 సంవత్సరాలు; 17 సంవత్సరాలు; 18 సంవత్సరాలు; 19 సంవత్సరాలు; 20 సంవత్సరాలు; 21 సంవత్సరాలు; 22 సంవత్సరాలు; 23 సంవత్సరాలు; 24 సంవత్సరాలు; 25 సంవత్సరాలు; 25 సంవత్సరాల పైన", "_en": "Below 1 year; 1 year; 2 years; 3 years; 4 years; 5 years; 6 years; 7 years; 8 years; 9 years; 10 years; 11 years; 12 years; 13 years; 14 years; 15 years; 16 years; 17 years; 18 years; 19 years; 20 years; 21 years; 22 years; 23 years; 24 years; 25 years; Above 25 years"}, "interest": {"Section": "క్రెష్ ఆసక్తి", "Question": "మీ పిల్లలను / మనవళ్ళను క్రెష్ లేదా సాయంత్రం సంరక్షణలో చేర్పించాలనుకుంటున్నారా?", "Options": "అవును; బహుశా, మరిన్ని వివరాలు కావాలి; లేదు", "_en": "Yes; Maybe, need more details; No"}, "ageGroup": {"Section": "క్రెష్ ఆసక్తి", "Question": "ఏ వయస్సు వారికి సదుపాయం కావాలి?", "Options": "1 – 6 సంవత్సరాలు (పగటి క్రెష్); 6 సంవత్సరాల పైన (సాయంత్రం సంరక్షణ); రెండూ", "Help text": "6 సంవత్సరాల పైన: పాఠశాల తర్వాత సాయంత్రం సంరక్షణ.", "_en": "1 – 6 years (day crèche); Above 6 years (evening care); Both"}, "reasons": {"Section": "క్రెష్ వినియోగించకపోవడానికి కారణం", "Question": "క్రెష్ వినియోగించకపోవడానికి కారణం", "Options": "క్రెష్ లేదా సాయంత్రం సంరక్షణ అవసరమైన పిల్లలు / మనవళ్ళు లేరు; కుటుంబ సభ్యులు పిల్లలను చూసుకుంటారు; ఇప్పటికే వేరే డే-కేర్ లేదా పాఠశాలలో ఉన్నారు; హెడ్ క్వార్టర్స్ నా డ్యూటీ ప్రదేశం లేదా నివాసం నుండి చాలా దూరం; సమయాలు నా డ్యూటీకి సరిపోకపోవచ్చు; ఇతరం", "_en": "No child / grandchild who needs crèche or evening care; Family members take care of the child; Already in another day-care or school; HQ is too far from my place of duty or residence; Timings may not suit my duty; Other"}, "wouldUse": {"Section": "క్రెష్ వినియోగించకపోవడానికి కారణం", "Question": "సమయాలు లేదా ప్రదేశం మార్చితే మీరు వినియోగిస్తారా?", "Options": "అవును; లేదు", "_en": "Yes; No"}, "spouse": {"Section": "కుటుంబం మరియు ప్రస్తుత సంరక్షణ", "Question": "జీవిత భాగస్వామి ఉద్యోగం", "Options": "పోలీస్ శాఖ; ఇతర ప్రభుత్వ శాఖ; ప్రైవేట్ ఉద్యోగం; స్వయం ఉపాధి; ఉద్యోగం లేదు; వర్తించదు", "_en": "Police Department; Other Government; Private job; Self-employed; Not employed; Not applicable"}, "caretaker": {"Section": "కుటుంబం మరియు ప్రస్తుత సంరక్షణ", "Question": "మీ డ్యూటీ సమయంలో ప్రస్తుతం పిల్లలను ఎవరు చూసుకుంటున్నారు?", "Options": "తాతయ్య-అమ్మమ్మ / బంధువులు; జీవిత భాగస్వామి; పిల్లల తల్లిదండ్రులు (మనవళ్ళ విషయంలో); ప్రైవేట్ డే-కేర్ / ప్లే స్కూల్; ఇంట్లో జీతానికి సహాయకులు; సరైన ఏర్పాటు లేదు; ఇతరం", "_en": "Grandparents / relatives; Spouse; Child's parents (for grandchild); Private day-care / play school; Paid caretaker at home; No proper arrangement; Other"}, "distance": {"Section": "కుటుంబం మరియు ప్రస్తుత సంరక్షణ", "Question": "మీ నివాసం నుండి పోలీస్ హెడ్ క్వార్టర్స్‌కు దూరం", "Options": "1 కి.మీ లోపు; 1–2 కి.మీ; 2–3 కి.మీ; 3–4 కి.మీ; 4–5 కి.మీ; 5–10 కి.మీ; 10 కి.మీ పైన", "_en": "Below 1 km; 1–2 km; 2–3 km; 3–4 km; 4–5 km; 5–10 km; Above 10 km"}, "nEnroll": {"Section": "కుటుంబం మరియు ప్రస్తుత సంరక్షణ", "Question": "ఎంత మంది పిల్లలను / మనవళ్ళను చేర్పించాలనుకుంటున్నారు?", "Options": "1; 2; 3", "_en": "1; 2; 3"}, "rel": {"Section": "చేర్పించే బిడ్డ వివరాలు", "Question": "మీకు ఏమవుతారు", "Options": "కుమారుడు; కుమార్తె; మనవడు; మనవరాలు", "_en": "Son; Daughter; Grandson; Granddaughter"}, "kname": {"Section": "చేర్పించే బిడ్డ వివరాలు", "Question": "బిడ్డ పేరు", "_en": ""}, "kdob": {"Section": "చేర్పించే బిడ్డ వివరాలు", "Question": "పుట్టిన తేదీ", "Help text": "జనవరి 2027 నాటికి బిడ్డకు కనీసం 1 సంవత్సరం ఉండాలి (సాయంత్రం సంరక్షణకు 14 సంవత్సరాల వరకు).", "_en": "min=2012-01-01; max=2026-01-31"}, "kg": {"Section": "చేర్పించే బిడ్డ వివరాలు", "Question": "లింగం", "Options": "అమ్మాయి; అబ్బాయి", "_en": "Girl; Boy"}, "kh": {"Section": "చేర్పించే బిడ్డ వివరాలు", "Question": "ఏదైనా ఆరోగ్య సమస్య, అలర్జీ లేదా ప్రత్యేక అవసరం ఉందా?", "Help text": "లేకపోతే \"లేదు\" అని రాయండి.", "_en": ""}, "timings": {"Section": "క్రెష్ అవసరాలు", "Question": "మీకు కావలసిన సమయాలు", "Options": "ఉదయం 9:00 – మధ్యాహ్నం 2:00; ఉదయం 9:00 – సాయంత్రం 6:00; ఉదయం 8:00 – రాత్రి 8:00; సాయంత్రం మాత్రమే, పాఠశాల తర్వాత (మధ్యాహ్నం 3:00 – రాత్రి 8:00); నా షిఫ్ట్ ప్రకారం; ఇతరం", "_en": "9:00 AM – 2:00 PM; 9:00 AM – 6:00 PM; 8:00 AM – 8:00 PM; Evening only, after school (3:00 PM – 8:00 PM); According to my shift; Other"}, "days": {"Section": "క్రెష్ అవసరాలు", "Question": "ఏ రోజుల్లో కావాలి", "Options": "సోమవారం – శనివారం; వారంలో అన్ని 7 రోజులు; డ్యూటీ ఉన్న రోజుల్లో మాత్రమే", "_en": "Monday – Saturday; All 7 days; Only on duty days"}, "join": {"Section": "క్రెష్ అవసరాలు", "Question": "మీరు ఎప్పటి నుండి చేర్పిస్తారు? (క్రెష్ జనవరి 2027లో ప్రారంభమవుతుంది)", "Options": "జనవరి 2027 (ప్రారంభం నుండి); ఫిబ్రవరి – మార్చి 2027; ఏప్రిల్ – జూన్ 2027; తరువాత", "_en": "January 2027 (from opening); February – March 2027; April – June 2027; Later"}, "need6m": {"Section": "సూచనలు మరియు ధృవీకరణ", "Question": "6 నెలల నుండి 1 సంవత్సరం వయస్సు గల బిడ్డకు క్రెష్ సదుపాయం కావాలా?", "Options": "అవును; లేదు", "_en": "Yes; No"}, "familyPhoto": {"Section": "సూచనలు మరియు ధృవీకరణ", "Question": "కుటుంబ ఫోటో అప్‌లోడ్ చేయండి", "Help text": "మీ కుటుంబంతో కలిసి ఉన్న ఇటీవలి ఫోటో. కెమెరాతో తీయండి లేదా గ్యాలరీ నుండి ఎంచుకోండి.", "_en": ""}, "suggest": {"Section": "సూచనలు మరియు ధృవీకరణ", "Question": "క్రెష్ గురించి మీ సూచనలు", "_en": ""}, "confirm": {"Section": "సూచనలు మరియు ధృవీకరణ", "Question": "పై వివరాలు సరైనవని ధృవీకరిస్తున్నాను", "_en": ""}}, "s": {"Title": "క్రెష్ సదుపాయం – సిబ్బంది సర్వే", "Subtitle": "వరంగల్ పోలీస్ కమిషనరేట్", "Intro": "పోలీస్ హెడ్ క్వార్టర్స్‌లో జనవరి 2027 నుండి ఒక ప్రముఖ పాఠశాల ఆధ్వర్యంలో క్రెష్ ప్రారంభం కానుంది. సిబ్బంది యొక్క 1 – 6 సంవత్సరాల వయస్సు గల పిల్లలు మరియు మనవళ్ళు / మనవరాళ్ళకు రాయితీ రుసుముతో (co-payment) ఈ సదుపాయం లభిస్తుంది. 6 సంవత్సరాల పైన పిల్లలకు సాయంత్రం సంరక్షణ కూడా పరిశీలనలో ఉంది. మీరు వినియోగించాలనుకున్నా, లేకపోయినా దయచేసి ఈ ఫారమ్ పూరించండి.", "Thank-you message": "ధన్యవాదాలు. మీ వివరాలు నమోదు చేయబడ్డాయి."}};
+function T(k) { return (TXT[LANG] && TXT[LANG][k]) || TXT.en[k] || k; }
+function te(q, col) {
+  if (LANG !== 'te') return '';
+  if (q.x && q.x[col + ' (Telugu)']) return q.x[col + ' (Telugu)'];
+  var f = TE_FALLBACK.q[q.key]; if (!f || !f[col]) return '';
+  if (col === 'Options' && f._en !== q.options.join('; ')) return '';  // English options changed: show English rather than a wrong match
+  return f[col];
+}
+function qText(q) { return te(q, 'Question') || q.q; }
+function qHelp(q) { return te(q, 'Help text') || q.help; }
+function secText(q) { return te(q, 'Section') || q.section; }
+function optText(q, k) {
+  var t = te(q, 'Options'); if (!t) return q.options[k];
+  var parts = t.split(';').map(function (s) { return s.trim(); });
+  return parts[k] || q.options[k];
+}
+function setting(name, fallback) {
+  var s = CFG.settings || {};
+  return (LANG === 'te' && (s[name + ' (Telugu)'] || TE_FALLBACK.s[name])) || fallback || '';
+}
+function hasTelugu() { return Q.some(function (q) { return (q.x && q.x['Question (Telugu)']) || TE_FALLBACK.q[q.key]; }); }
+function applyHeader() {
+  var title = setting('Title', CFG.title);
+  $('title').textContent = title; document.title = title;
+  $('subtitle').textContent = setting('Subtitle', CFG.subtitle);
+  $('intro').textContent = setting('Intro', CFG.intro);
+  $('cpNote').textContent = T('orders');
+  $('closedTitle').textContent = T('closed'); $('closedTxt').textContent = T('thanksShort');
+  $('langSwitch').textContent = T('switchTo');
+  document.documentElement.lang = LANG;
+}
+function startForm(lang) {
+  LANG = lang; $('langCard').classList.add('hide');
+  applyHeader();
+  if (hasTelugu() && !CFG.closed) $('langBar').classList.remove('hide');
+  build();
+}
+
+/* keep answers when switching language */
+function snapshot() {
+  var s = {};
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(function (el) {
+    if (el.type === 'file') return;
+    if (el.type === 'radio' || (el.type === 'checkbox' && el.name)) { if (el.checked) s['n:' + el.name + '=' + el.value] = 1; }
+    else if (el.type === 'checkbox') s['c:' + el.id] = el.checked;
+    else if (el.id) s['v:' + el.id] = el.value;
+  });
+  return s;
+}
+function restore(s) {
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(function (el) {
+    if (el.type === 'file') {
+      var p = $(el.id + '_prev'); if (photoData[el.id] && p) { p.src = photoData[el.id]; p.classList.remove('hide'); }
+      return;
+    }
+    if (el.type === 'radio' || (el.type === 'checkbox' && el.name)) el.checked = !!s['n:' + el.name + '=' + el.value];
+    else if (el.type === 'checkbox') el.checked = !!s['c:' + el.id];
+    else if (el.id && s.hasOwnProperty('v:' + el.id)) el.value = s['v:' + el.id];
+  });
+  if (emp && $('empBox')) renderEmp(emp);
+  refresh();
+}
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+function boot() {
+/* header */
+applyHeader();
+if (CFG.building) { $('banner').src = CFG.building; $('banner').classList.remove('hide'); }
+if (CFG.cp) { $('cpImg').src = CFG.cp; $('cpName').textContent = CFG.cpCaption; $('cpBox').classList.remove('hide'); }
+if (CFG.creche) { $('crecheBox').innerHTML = '<img alt="Crèche" src="' + esc(CFG.creche) + '">'; }
+$('loading').classList.add('hide');
+if (hasTelugu() && !CFG.closed) $('langCard').classList.remove('hide'); else startForm('en');
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-lang]'); if (b) { startForm(b.getAttribute('data-lang')); window.scrollTo(0, 0); return; }
+  if (e.target.id === 'langSwitch') {
+    var s = snapshot(); LANG = LANG === 'te' ? 'en' : 'te'; applyHeader(); build(); restore(s);
+  }
+});
+
+/* answers: read live from the DOM */
+function fid(q, i) { return i ? q.key + '_' + i : q.key; }
+function getVal(id, type) {
+  if (type === 'photo') return photoData[id] || '';
+  if (type === 'radio') { var x = document.querySelector('input[name="' + id + '"]:checked'); return x ? x.value : ''; }
+  if (type === 'checkbox') return Array.prototype.map.call(document.querySelectorAll('input[name="' + id + '"]:checked'), function (x) { return x.value; });
+  if (type === 'confirm') { var c = $(id); return c && c.checked ? 'Yes' : ''; }
+  var el = $(id); return el ? el.value.trim() : '';
+}
+function qByKey(k) { for (var i = 0; i < Q.length; i++) if (Q[i].key === k) return Q[i]; return null; }
+function answerOf(k) { var q = qByKey(k); if (!q || !isShown(q)) return ''; var v = getVal(k, q.type); return Array.isArray(v) ? v.join(', ') : v; }
+
+/* "Show if": key | key=Val | key!=Val | key=A|B ; several joined with & */
+function isShown(q) {
+  if (!q.show) return true;
+  return q.show.split('&').every(function (part) {
+    part = part.trim(); if (!part) return true;
+    var m = part.match(/^([^!=]+?)\s*(!=|=)\s*(.*)$/);
+    if (!m) return answerOf(part) !== '';
+    var v = answerOf(m[1].trim()); if (v === '') return false;
+    var list = m[3].split('|').map(function (s) { return s.trim(); });
+    var hit = list.indexOf(v) > -1;
+    return m[2] === '=' ? hit : !hit;
+  });
+}
+
+/* render */
+function fieldHtml(q, i, inline) {
+  var base = qText(q);
+  var label = inline ? (base.indexOf('{n}') > -1 ? base.replace('{n}', i) : base + ' – ' + T('child') + ' ' + i) : base;
+  var id = fid(q, i), req = q.required ? ' <span class="req">*</span>' : '', h = '';
+  var hl = qHelp(q), help = hl ? '<div class="hint">' + esc(hl) + '</div>' : '';
+  if (q.type === 'radio' || q.type === 'checkbox') {
+    h = '<span class="lbl">' + esc(label) + req + '</span>' + help + '<div class="opts">' +
+      q.options.map(function (o, k) { return '<label><input type="' + q.type + '" name="' + esc(id) + '" value="' + esc(o) + '"> ' + esc(optText(q, k)) + '</label>'; }).join('') +
+      '</div><div class="err">' + (q.type === 'radio' ? T('one') : T('some')) + '</div>';
+  } else if (q.type === 'confirm') {
+    h = '<div class="opts"><label><input type="checkbox" id="' + esc(id) + '"> ' + esc(label) + req + '</label></div><div class="err">' + T('confirm') + '</div>';
+  } else if (q.type === 'photo') {
+    h = '<label class="lbl" for="' + esc(id) + '">' + esc(label) + req + '</label>' + help +
+      '<input type="file" accept="image/*" id="' + esc(id) + '"><img class="photo-prev hide" id="' + esc(id) + '_prev" alt="Selected photo">' +
+      '<div class="err">' + T('photo') + '</div>';
+  } else if (q.type === 'select') {
+    h = '<label class="lbl" for="' + esc(id) + '">' + esc(label) + req + '</label>' + help +
+      '<select id="' + esc(id) + '"><option value="">' + T('select') + '</option>' +
+      q.options.map(function (o, k) { return '<option value="' + esc(o) + '">' + esc(optText(q, k)) + '</option>'; }).join('') +
+      '</select><div class="err">' + T('one') + '</div>';
+  } else if (q.type === 'paragraph') {
+    h = '<label class="lbl" for="' + esc(id) + '">' + esc(label) + req + '</label>' + help + '<textarea id="' + esc(id) + '"></textarea><div class="err">' + T('req') + '</div>';
+  } else {
+    var t = 'text', extra = '';
+    if (q.type === 'empid') { t = 'tel'; extra = ' inputmode="numeric" autocomplete="off"'; }
+    if (q.type === 'mobile') { t = 'tel'; extra = ' inputmode="numeric" maxlength="10"'; }
+    if (q.type === 'number') { t = 'tel'; extra = ' inputmode="numeric"'; }
+    if (q.type === 'date') t = 'date';
+    var msg = { empid: T('empid'), mobile: T('mobile'), date: T('date'), number: T('number') }[q.type] || T('req');
+    h = '<label class="lbl" for="' + esc(id) + '">' + esc(label) + req + '</label>' + help +
+      '<input type="' + t + '" id="' + esc(id) + '"' + extra + '>' + (q.type === 'empid' ? '<div id="empBox" class="emp"></div>' : '') + '<div class="err">' + msg + '</div>';
+  }
+  var rp = inline ? ' data-rep="' + esc(q.repeat) + '" data-idx="' + i + '"' : '';
+  return '<div class="q" data-id="' + esc(id) + '" data-key="' + esc(q.key) + '"' + rp + '>' + h + '</div>';
+}
+
+function build() {
+  if (CFG.closed) { $('closed').classList.remove('hide'); return; }
+  var html = '', sections = [], bySec = {};
+  Q.forEach(function (q) {
+    var s = q.section || ' ';
+    if (!bySec[s]) { bySec[s] = []; sections.push(s); }
+    bySec[s].push(q);
+  });
+  sections.forEach(function (s, si) {
+    var qs = bySec[s], normal = qs.filter(function (q) { return !q.repeat; }), rep = qs.filter(function (q) { return q.repeat; });
+    var inner = normal.map(function (q) { return fieldHtml(q); }).join('');
+    if (rep.length === 1) { for (var j = 1; j <= 9; j++) inner += fieldHtml(rep[0], j, true); }
+    if (inner) html += '<div class="card sec" data-sec="' + si + '"><h2>' + esc(secText(qs[0])) + '</h2>' + inner + '</div>';
+    if (rep.length > 1) {
+      var by = rep[0].repeat;
+      for (var i = 1; i <= 9; i++) {
+        html += '<div class="card sec" data-rep="' + esc(by) + '" data-idx="' + i + '"><h2>' + esc(secText(qs[0])) + ' – ' + T('child') + ' ' + i + '</h2>' + rep.map(function (q) { return fieldHtml(q, i); }).join('') + '</div>';
+      }
+    }
+  });
+  html += '<div class="card" id="submitCard"><button type="submit" id="btn">' + T('submit') + '</button><div id="subErr" class="err" style="text-align:center;margin-top:10px"></div></div>';
+  $('f').innerHTML = html;
+  refresh();
+}
+
+function questionFor(el) { var k = el.getAttribute('data-key'); return qByKey(k); }
+
+function refresh() {
+  document.querySelectorAll('#f .q').forEach(function (el) {
+    var q = questionFor(el), show = isShown(q), rp = el.getAttribute('data-rep');
+    if (show && rp) show = Number(el.getAttribute('data-idx')) <= (parseInt(answerOf(rp), 10) || 0);
+    el.classList.toggle('hide', !show);
+  });
+  document.querySelectorAll('#f .card.sec').forEach(function (card) {
+    var rep = card.getAttribute('data-rep');
+    if (rep) {
+      var n = parseInt(answerOf(rep), 10) || 0, idx = Number(card.getAttribute('data-idx'));
+      if (idx > n) { card.classList.add('hide'); return; }
+    }
+    var anyShown = Array.prototype.some.call(card.querySelectorAll('.q'), function (el) { return !el.classList.contains('hide'); });
+    card.classList.toggle('hide', !anyShown);
+  });
+  var anyVisible = Array.prototype.some.call(document.querySelectorAll('#f .card.sec'), function (c) { return !c.classList.contains('hide'); });
+  $('submitCard').classList.toggle('hide', !anyVisible || !lastSectionReached());
+}
+function lastSectionReached() {
+  var conf = Q.filter(function (q) { return q.type === 'confirm'; })[0];
+  return conf ? isShown(conf) : true;
+}
+
+/* Employee ID lookup */
+function renderEmp(r) {
+  var box = $('empBox'); box.className = 'emp found';
+  box.innerHTML = '<table><tr><td>' + T('name') + '</td><td><b>' + esc(r.name) + '</b></td></tr><tr><td>' + T('gno') + '</td><td>' + esc(r.gno) +
+    '</td></tr><tr><td>' + T('rank') + '</td><td>' + esc(r.rank) + '</td></tr><tr><td>' + T('station') + '</td><td>' + esc(r.station) + '</td></tr></table>';
+}
+function doLookup(input) {
+  var id = input.value.trim(), box = $('empBox');
+  if (id === lastLook) return; lastLook = id; emp = null;
+  if (!/^[0-9]{5,}$/.test(id)) { box.className = 'emp'; return; }
+  box.className = 'emp found'; box.textContent = T('checking');
+  google.script.run.withSuccessHandler(function (r) {
+    if (input.value.trim() !== id) return;
+    if (r.found) {
+      emp = r; emp._id = id; renderEmp(r);
+      var nm = $('name'); if (nm && !nm.value.trim()) nm.value = r.name;
+    } else {
+      box.className = 'emp miss';
+      box.textContent = T('notFound');
+    }
+  }).withFailureHandler(function () { box.className = 'emp miss'; box.textContent = T('cantCheck'); lastLook = ''; })
+    .lookupEmp(id);
+}
+
+/* validation */
+function validOne(el) {
+  var q = questionFor(el), id = el.getAttribute('data-id'), v = getVal(id, q.type), empty = Array.isArray(v) ? !v.length : !v;
+  if (q.type === 'empid') return !!emp && v === emp._id;
+  if (q.type === 'photo' && photoBusy[id]) return false;
+  if (empty) return !q.required;
+  if (q.type === 'mobile') return /^[6-9][0-9]{9}$/.test(v);
+  if (q.type === 'number') return /^[0-9]+$/.test(v);
+  if (q.type === 'date') {
+    var d = new Date(v); if (isNaN(d)) return false;
+    var lim = {}; q.options.forEach(function (o) { var m = o.match(/^(min|max)\s*=\s*(\d{4}-\d{2}-\d{2})$/); if (m) lim[m[1]] = new Date(m[2]); });
+    if (lim.min && d < lim.min) return false;
+    if (lim.max && d > lim.max) return false;
+  }
+  return true;
+}
+function visibleQs() {
+  return Array.prototype.filter.call(document.querySelectorAll('#f .q'), function (el) { return !el.closest('.hide'); });
+}
+
+function processPhoto(input) {
+  var id = input.id, f = input.files && input.files[0], prev = $(id + '_prev'), qel = input.closest('.q');
+  delete photoData[id]; prev.classList.add('hide');
+  if (!f) return;
+  photoBusy[id] = true;
+  var url = URL.createObjectURL(f), img = new Image();
+  img.onload = function () {
+    var s = Math.min(1, 1280 / Math.max(img.width, img.height));
+    var c = document.createElement('canvas');
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    photoData[id] = c.toDataURL('image/jpeg', 0.8);
+    prev.src = photoData[id]; prev.classList.remove('hide');
+    photoBusy[id] = false; URL.revokeObjectURL(url);
+  };
+  img.onerror = function () { photoBusy[id] = false; input.value = ''; URL.revokeObjectURL(url); if (qel) qel.classList.add('bad'); };
+  img.src = url;
+}
+
+document.addEventListener('change', function (e) {
+  if (e.target.type === 'file') processPhoto(e.target);
+  refresh(); var q = e.target.closest('.q'); if (q) q.classList.remove('bad'); });
+document.addEventListener('input', function (e) {
+  var qel = e.target.closest('.q'); if (qel) qel.classList.remove('bad');
+  if (qel && questionFor(qel).type === 'empid') {
+    var input = e.target; clearTimeout(lookupTimer);
+    lookupTimer = setTimeout(function () { doLookup(input); }, 400);
+  }
+});
+
+$('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  $('subErr').style.display = 'none';
+  var first = null;
+  visibleQs().forEach(function (el) { var ok = validOne(el); el.classList.toggle('bad', !ok); if (!ok && !first) first = el; });
+  if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  var ans = {};
+  visibleQs().forEach(function (el) { var q = questionFor(el), id = el.getAttribute('data-id'); ans[id] = getVal(id, q.type); });
+  var btn = $('btn'); btn.disabled = true; btn.textContent = T('submitting');
+  google.script.run.withSuccessHandler(function (r) {
+    if (r.ok) {
+      $('f').classList.add('hide'); $('langBar').classList.add('hide'); $('done').classList.remove('hide');
+      $('doneTitle').textContent = T('thanks');
+      $('doneTxt').textContent = r.updated ? T('updated') : (LANG === 'te' ? setting('Thank-you message', r.msg || CFG.thanks) : (r.msg || CFG.thanks));
+      window.scrollTo(0, 0);
+    } else {
+      btn.disabled = false; btn.textContent = T('submit');
+      $('subErr').textContent = (LANG === 'te' && SERVER_TE[r.msg]) || r.msg; $('subErr').style.display = 'block';
+    }
+  }).withFailureHandler(function () {
+    btn.disabled = false; btn.textContent = T('submit');
+    $('subErr').textContent = T('subFail'); $('subErr').style.display = 'block';
+  }).submitForm(ans);
+});
+
+apiGet({ api: 'config' }).then(function (c) {
+  CFG = c || {}; Q = CFG.questions || []; boot();
+}, function () {
+  $('loading').innerHTML = '<p>' + T('loadErr') + '<br>' + TXT.te.loadErr + '</p>';
+});
+</script>
+</body>
+</html>
